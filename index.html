@@ -15,7 +15,7 @@
 :root[data-theme="dark"]{--bg:#0e1511;--card:#17211b;--tx:#e8f0ea;--mu:#9bb0a2;--ac:#4ade80;--ac2:#07210f;--bd:#2a3a30;--bad:#f87171}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font: 20px/1.5 "Trebuchet MS",Verdana,sans-serif}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 "Trebuchet MS",Verdana,sans-serif}
 main{max-width:640px;margin:0 auto;padding:16px 16px 110px}
 h1{font:800 1.9rem/1.1 Georgia,serif;margin:8px 0 4px}
 h2{font:700 1.15rem Georgia,serif;margin:22px 0 8px}
@@ -686,80 +686,7 @@ main>h1{background:linear-gradient(90deg,var(--tx),var(--ac));-webkit-background
 #pk .fcard.ev-icon{background:linear-gradient(145deg,#ffffff,#fff6d6 28%,#f5c542 52%,#fffdf5 76%,#d4a017);background-size:220% 220%;color:#3b2a05;--gl:229,231,235;--ho:.3}
 #pk .fcard.ev-icon .fin{border-color:rgba(120,85,10,.6)}#pk .fcard.ev-icon::before{background:conic-gradient(from var(--ang),#ffffff,#fff6d6,#f5c542,#fffdf5,#d4a017,#ffffff)}
 </style>
-<style>
-/* ===== STYLE FUTURISTE : pour l'enlever, supprime ce bloc entier ===== */
-body{font-family:"Segoe UI",system-ui,sans-serif;background:radial-gradient(60% 40% at 10% 0%,color-mix(in srgb,var(--ac) 22%,transparent),transparent 70%),radial-gradient(50% 40% at 95% 15%,rgba(139,92,246,.22),transparent 70%),var(--bg);background-attachment:fixed}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(color-mix(in srgb,var(--tx) 6%,transparent) 1px,transparent 1px) 0 0/34px 34px,linear-gradient(90deg,color-mix(in srgb,var(--tx) 6%,transparent) 1px,transparent 1px) 0 0/34px 34px}
-html{scrollbar-width:thin;scrollbar-color:var(--ac) transparent}
-::selection{background:var(--ac);color:var(--ac2)}
-h1,h2,#bar b,.big{font-family:ui-monospace,"Cascadia Code",Consolas,monospace;text-transform:uppercase;letter-spacing:.08em}
-h1,.hero h1{text-shadow:0 0 18px color-mix(in srgb,var(--ac) 70%,transparent)}
-h2::before{content:"// ";color:var(--ac)}
-#bar b{animation:neon 3s ease-in-out infinite}
-@keyframes neon{50%{text-shadow:0 0 16px var(--ac)}}
-@media (prefers-reduced-motion:reduce){#bar b{animation:none}}
-.card,.qc,.sh,.seg button,.pos{background:linear-gradient(145deg,color-mix(in srgb,var(--card) 88%,transparent),color-mix(in srgb,var(--card) 62%,transparent));border:1px solid color-mix(in srgb,var(--ac) 38%,transparent);box-shadow:0 0 0 1px rgba(255,255,255,.03) inset,0 10px 30px rgba(0,0,0,.25);backdrop-filter:blur(12px)}
-.card:hover,.seg button:hover,.pos:hover{border-color:var(--ac);box-shadow:0 0 22px color-mix(in srgb,var(--ac) 45%,transparent)}
-.btn:not(.o){background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 50%,#8b5cf6));color:var(--ac2);text-transform:uppercase;letter-spacing:.08em;box-shadow:0 0 18px color-mix(in srgb,var(--ac) 60%,transparent)}
-.btn.o{background:transparent;color:var(--ac);border:1px solid var(--ac);text-transform:uppercase;letter-spacing:.08em}
-.prog i,.bar i{background:linear-gradient(90deg,var(--ac),#8b5cf6);box-shadow:0 0 10px var(--ac)}
-.tag,.ab{letter-spacing:.06em;box-shadow:0 0 10px color-mix(in srgb,var(--ac) 55%,transparent)}
-#bar,#nav{border-color:color-mix(in srgb,var(--ac) 45%,transparent);box-shadow:0 0 24px -8px var(--ac)}
-#nav{background:color-mix(in srgb,var(--card) 70%,transparent);backdrop-filter:blur(16px)}
-#nav button.on{color:var(--ac);text-shadow:0 0 12px var(--ac)}
-#dock input:focus,.fld input:focus{border-color:var(--ac);box-shadow:0 0 14px color-mix(in srgb,var(--ac) 50%,transparent)}
-/* ===== FIN DU STYLE FUTURISTE ===== */
-</style><style>
-/* Ballon : vrai rebond, il s'écrase en bas et ralentit en haut */
-@keyframes bnc{
-  0%,100%{transform:translateY(0) scale(3.60,.95);animation-timing-function:cubic-bezier(.2,.7,.3,1)}
-  50%{transform:translateY(-26px) rotate(180deg) scale(1);animation-timing-function:cubic-bezier(.7,0,.8,.3)}
-}
-
-/* Bouton principal : une onde qui s'étend, au lieu d'un simple clignotement */
-@keyframes gl{
-  0%{box-shadow:0 0 0 0 rgba(255,255,255,.5)}
-  100%{box-shadow:0 0 0 18px rgba(255,255,255,0)}
-}
-.cta{animation:gl 1.8s infinite}
-
-/* Cartes et boutons : mouvement doux au survol */
-.card,.pos,.btn{transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
-.card:hover,.pos:hover{transform:translateY(-3px)}
-</style><style>
-/* 1. Ballon : vrai rebond, il s'écrase en bas et ralentit en haut */
-@keyframes bnc{
-  0%,100%{transform:translateY(0) scale(1.15,.85);animation-timing-function:cubic-bezier(.2,.7,.3,1)}
-  50%{transform:translateY(-26px) rotate(180deg) scale(1);animation-timing-function:cubic-bezier(.7,0,.8,.3)}
-}
-
-/* 2. Gros bouton : une onde qui s'étend au lieu d'un simple clignotement */
-@keyframes gl{
-  0%{box-shadow:0 0 0 0 rgba(255,255,255,.5)}
-  100%{box-shadow:0 0 0 18px rgba(255,255,255,0)}
-}
-.cta{animation:gl 1.8s infinite}
-
-/* 3. Boutons et cartes : ils réagissent au survol et au clic */
-.btn,.pos,.card,.seg button{transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .25s,filter .2s}
-@media (hover:hover){
-  .btn:not([disabled]):hover,.pos:hover,.seg button:hover{transform:translateY(-2px);filter:brightness(1.08)}
-  .card:hover{transform:translateY(-3px)}
-}
-.btn:not([disabled]):active,.pos:active,.seg button:active{transform:scale(.96)}
-
-/* 4. Défilement doux quand tu changes de section */
-html{scroll-behavior:smooth}
-
-/* On respecte les personnes qui désactivent les animations */
-@media (prefers-reduced-motion:reduce){.hero .ball,.cta{animation:none}}
-</style>
-</head><style>
-.hero .ball{font-size:5rem}
-@keyframes bnc{50%{transform:translateY(-30px) rotate(360deg)}}
-</style><style>
-.btn{border-radius:0}
-</style><body><div id="splash"><b>⚽</b><span>KICKAVIZ</span><small>Deviens une légende</small></div><header id="bar"><button id="mn" aria-label="Menu">☰</button><b id="logo">⚽ Kickaviz</b><button id="set" aria-label="Paramètres">⚙️</button></header><div id="ban"></div><div id="vest" hidden></div><div id="pk" hidden></div><main id="app"></main><div id="sheet" hidden></div>
+</head><body><div id="splash"><b>⚽</b><span>KICKAVIZ</span><small>Deviens une légende</small></div><header id="bar"><button id="mn" aria-label="Menu">☰</button><b id="logo">⚽ Kickaviz</b><button id="set" aria-label="Paramètres">⚙️</button></header><div id="ban"></div><div id="vest" hidden></div><div id="pk" hidden></div><main id="app"></main><div id="sheet" hidden></div>
 <div id="dock" hidden><input id="ans" placeholder="Écris ta réponse ici…" autocomplete="off"><button class="btn" id="go">Valider</button></div>
 <nav id="tb" hidden><span class="ind"></span><button data-t="0"><i>🏟️</i><span>Terrain</span></button><button data-t="1"><i>🃏</i><span>Cartes</span></button><button data-t="2" class="mid"><i>🔥</i><span>Défi</span></button><button data-t="3"><i>🛒</i><span>Boutique</span><b class="cn"></b></button><button data-t="4"><i>🚪</i><span>Plus</span></button></nav>
 <nav id="nav" hidden><button><b>💪</b><span>Physique</span></button><button><b>⚽</b><span>Vision</span></button><button><b>🃏</b><span>Mes cartes</span></button><button><b>⭐</b><span>Ma carte</span></button></nav>
@@ -1745,7 +1672,7 @@ function drawP(k,ix){
  const tiers=PL[k].split(";").map(s=>s.split(",").map(x=>{const i=x.lastIndexOf(" ");return{n:x.slice(0,i),f:x.slice(i+1)}}));let j=ix;while(!(tiers[j]&&tiers[j].length)&&j>0)j--;
  const own=new Set(P.cards.map(c=>c.p)),a=tiers[j],fr=a.filter(p=>!own.has(p.n+" "+p.f)),pool=fr.length?fr:a,p=pool[Math.random()*pool.length|0],h=[...p.n].reduce((s,ch)=>s+ch.charCodeAt(0),0);
  return{...p,ix:j,r:[70,77,85,92][j]+h%7}}
-const CODES={SUPERBALLONS:{coins:1212},{PSG:{ch:[{n:"Bradley Barcola",f:"🇫🇷",k:"ALG",ix:2},{n:"Désiré Doué",f:"🇫🇷",k:"ALD",ix:2},{n:"Marquinhos",f:"🇧🇷",k:"D",ix:2}]},VISIONFOOT:{pack:2},LHR:{n:"Eden Hazard",f:"🇧🇪",k:"ALG",ix:3},OG:{n:"Luka Modrić",f:"🇭🇷",k:"M",ix:3},ARGENTINE:{n:"Diego Maradona",f:"🇦🇷",k:"MOC",ix:3},CDM:{coins:800},KICKAVIZ:{coins:200},GOAL:{coins:50},GOLAZO:{coins:100},NOEL:{n:"Kylian Mbappé",f:"🇫🇷",k:"BU",ix:2},ICONE:{disc:1}};
+const CODES={PSG:{ch:[{n:"Bradley Barcola",f:"🇫🇷",k:"ALG",ix:2},{n:"Désiré Doué",f:"🇫🇷",k:"ALD",ix:2},{n:"Marquinhos",f:"🇧🇷",k:"D",ix:2}]},VISIONFOOT:{pack:2},LHR:{n:"Eden Hazard",f:"🇧🇪",k:"ALG",ix:3},OG:{n:"Luka Modrić",f:"🇭🇷",k:"M",ix:3},ARGENTINE:{n:"Diego Maradona",f:"🇦🇷",k:"MOC",ix:3},CDM:{coins:800},KICKAVIZ:{coins:200},GOAL:{coins:50},GOLAZO:{coins:100},NOEL:{n:"Kylian Mbappé",f:"🇫🇷",k:"BU",ix:2},ICONE:{disc:1}};
 const PRC=[100,150,250,400],GAIN=[10,50,100,200];
 const DK=n=>new Date(Date.now()-n*864e5).toISOString().slice(0,10),DRW=[20,30,40,60,80,100],VAL=[15,40,80,160];
 const dupInfo=()=>{const seen={},ex=[];P.cards.forEach((c,i)=>{if(seen[c.p])ex.push(i);else seen[c.p]=1});return{ex,v:ex.reduce((a,i)=>a+VAL[P.cards[i].ix||0],0)}};
@@ -2207,4 +2134,58 @@ let tt;new MutationObserver(()=>{clearTimeout(tt);tt=setTimeout(chk,500)}).obser
 if(typeof _home==="function"&&cur===_home)home();setTimeout(chk,800);
 })();
 </script>
+<style id="toty-walk">
+/* ===== OUVERTURE TOTY : fond bleu + éclats dorés, drapeau, poste, écusson, flash, faisceaux, carte ===== */
+#pk.tw{background:radial-gradient(120% 80% at 50% 40%,#173a8f 0%,#0a1c50 50%,#030a22 100%)}
+#pk .twbg{position:absolute;inset:-50%;z-index:1;pointer-events:none;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,215,106,0) 0 10deg,rgba(255,215,106,.34) 10deg 12deg,rgba(255,215,106,0) 12deg 24deg);-webkit-mask-image:radial-gradient(circle,transparent 8%,#000 45%,transparent 75%);mask-image:radial-gradient(circle,transparent 8%,#000 45%,transparent 75%);animation:twSpin 14s linear infinite}
+@keyframes twSpin{to{transform:rotate(360deg)}}
+#pk .twbm{position:absolute;inset:0;z-index:1;opacity:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 22px,rgba(255,226,154,.6) 22px 24px,transparent 24px 52px);-webkit-mask-image:linear-gradient(0deg,transparent,#000 45%,transparent);mask-image:linear-gradient(0deg,transparent,#000 45%,transparent);transition:opacity .4s}
+#pk.tws .twbm{opacity:1;animation:twPulse 1.6s ease-in-out infinite alternate}
+@keyframes twPulse{from{filter:brightness(.8)}to{filter:brightness(1.6)}}
+#pk.tws::before{content:"TEAM OF THE YEAR";position:absolute;top:10%;left:0;right:0;padding:0 10px;text-align:center;font:900 3rem/1.05 "Segoe UI",system-ui,sans-serif;letter-spacing:.14em;color:rgba(255,215,106,.2);z-index:1;pointer-events:none}
+#pk.tw .flg{font-size:8rem;filter:drop-shadow(0 0 30px #fff3c4)}
+#pk.tw .posb b{font:900 6.5rem/1 "Segoe UI",system-ui,sans-serif;letter-spacing:.04em;text-shadow:0 0 40px rgba(255,215,106,.85)}
+.twcr{filter:drop-shadow(0 0 30px rgba(255,215,106,.85));animation:twCr .9s cubic-bezier(.2,1.4,.4,1)}
+.twcr i{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:170px;height:200px;font-style:normal;color:#5a3d00;background:linear-gradient(160deg,#fff3c4,#ffd76a 45%,#b8860b);clip-path:polygon(50% 0,100% 14%,100% 62%,50% 100%,0 62%,0 14%)}
+.twcr span{font-size:4rem;line-height:1}.twcr b{letter-spacing:4px;font-size:1.2rem}
+@keyframes twCr{from{transform:scale(.3) rotateY(180deg);opacity:0}}
+.fi{width:1em;height:1em;vertical-align:-.12em}
+.twsil{width:250px;height:350px;border-radius:24px;background:#fff;box-shadow:0 0 80px 20px rgba(255,255,255,.85);animation:twSil .6s ease-out}
+@keyframes twSil{from{transform:scale(.8);opacity:0}}
+@media (prefers-reduced-motion:reduce){#pk .twbg,#pk .twbm,.twcr,.twsil{animation:none!important}}
+html[data-calm] #pk .twbg,html[data-calm] #pk .twbm,html[data-calm] .twcr,html[data-calm] .twsil{animation:none!important}
+</style>
+<script>
+/* ===== OUVERTURE TOTY : "Complète" = séquence entière, "Courte" = plus rapide, "Aucune" ou mode calme = ancienne ouverture ===== */
+(function(){
+const _pt=packAnim;
+const FI=f=>{const c=[...f].map(x=>x.codePointAt(0).toString(16)).filter(x=>x!=="fe0f").join("-");return '<img class="fi" src="https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/'+c+'.svg" alt="'+f+'" onerror="this.replaceWith(document.createTextNode(this.alt))">'};
+packAnim=function(force){
+ const p=st.pc;
+ if(!(p&&p.ev==="toty")||S.ra==2||document.documentElement.hasAttribute("data-calm"))return _pt(force);
+ const f=S.ra==1?.6:1;
+ const k=st.k,ix=p.ix,pk=$("#pk"),tm=[],sl=slug(p.n);
+ pk.className="t"+ix+" tw";pk.hidden=false;
+ [["--rc","#ffd76a"],["--tc","#2563eb"],["--s1","#ffd76a"],["--s2","#3b82f6"]].forEach(x=>pk.style.setProperty(x[0],x[1]));
+ pk.innerHTML='<div class="twbg"></div><div class="twbm"></div><div class="pkst"></div><button class="pkskip">Passer ▸▸</button><button class="pkmu" onclick="event.stopPropagation();SND.tog(this)">'+(SND.on()?"🔊":"🔇")+'</button>';
+ const show=h=>{$(".pkst").innerHTML=h},q=(f,ms)=>tm.push(setTimeout(f,ms)),
+ flash=()=>{pk.classList.remove("fl");void pk.offsetWidth;pk.classList.add("fl")},
+ close=()=>{tm.forEach(clearTimeout);SND.stop();pk.hidden=true;pk.innerHTML="";pk.classList.remove("tws");if(window.PQ&&PQ.length){const n=PQ.shift();st=Object.assign({},st,{k:n.k,pc:n.pp});setTimeout(()=>packAnim(true),250)}},
+ CF=["#ffd76a","#f5b301","#ffe9a8","#fff3c4","#e9b949","#3b82f6","#2563eb"],
+ conf=n=>pk.insertAdjacentHTML("beforeend",Array.from({length:n},()=>'<i class="cf" style="left:'+Math.random()*100+'%;background:'+CF[Math.random()*CF.length|0]+';animation-delay:'+(Math.random()*2.5).toFixed(2)+'s;animation-duration:'+(2.4+Math.random()*2).toFixed(2)+'s"></i>').join("")),
+ bst=()=>pk.insertAdjacentHTML("beforeend",Array.from({length:48},()=>{const a=Math.random()*6.283,r=110+Math.random()*280;return '<i class="bst" style="--x:'+(Math.cos(a)*r|0)+'px;--y:'+(Math.sin(a)*r|0)+'px;--s:'+(3+Math.random()*7|0)+'px;animation-delay:'+(Math.random()*.15).toFixed(2)+'s" onanimationend="this.remove()"></i>'}).join("")),
+ card=()=>{tm.forEach(clearTimeout);flash();SND.rev(ix);pk.classList.add("tws");
+  show('<div class="fcard r'+ix+' ev-toty"><div class="fin"><div class="ftop"><b>'+AB[k]+'</b><span>'+FI(p.f)+'</span></div><div class="fph"><svg viewBox="0 0 100 100"><circle cx="50" cy="34" r="18"/><path d="M12 100c0-28 16-40 38-40s38 12 38 40z"/></svg><img src="'+sl+'.jpeg" data-s="'+sl+'.jpeg" alt="" onerror="PHE(this)"><b class="frt" data-r="'+RTG(p.n,ix)+'">0</b><span class="stars">'+"★".repeat(ix+1)+'</span></div><div class="fnm">'+p.n+'</div><div class="ftr">TEAM OF THE YEAR</div></div><i class="holo"></i><i class="glare"></i><i class="sweep"></i></div><button class="btn" id="pkc">Continuer ▸</button>');
+  conf(70);bst();fx4(pk,ix);$("#pkc").onclick=close;pk.onclick=e=>{if(e.target===pk)close()};const sk=$(".pkskip");if(sk)sk.hidden=true};
+ SND.pack(3);
+ q(()=>show('<div class="flg">'+FI(p.f)+'</div>'),500*f);
+ q(()=>show('<div class="posb"><b>'+AB[k]+'</b></div>'),1700*f);
+ q(()=>show('<div class="twcr"><i><span>⚽</span><b>★★★</b></i></div>'),2700*f);
+ q(()=>{flash();pk.classList.add("tws");show('<div class="twsil"></div>')},3900*f);
+ q(card,4700*f);
+ $(".pkskip").onclick=card;
+};
+})();
+</script>
+
 </body></html>
