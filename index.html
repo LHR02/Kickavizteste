@@ -2206,54 +2206,5 @@ $("#logo").onclick=()=>home();$("#mn").onclick=()=>openMenu();
 let tt;new MutationObserver(()=>{clearTimeout(tt);tt=setTimeout(chk,500)}).observe(app,{childList:true});
 if(typeof _home==="function"&&cur===_home)home();setTimeout(chk,800);
 })();
-</script><style id="toty-walk">
-#pk.tw{background:radial-gradient(120% 80% at 50% 40%,#173a8f 0%,#0a1c50 50%,#030a22 100%)}
-#pk .twbg{position:absolute;inset:-50%;z-index:1;pointer-events:none;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,215,106,0) 0 10deg,rgba(255,215,106,.34) 10deg 12deg,rgba(255,215,106,0) 12deg 24deg);-webkit-mask-image:radial-gradient(circle,transparent 8%,#000 45%,transparent 75%);mask-image:radial-gradient(circle,transparent 8%,#000 45%,transparent 75%);animation:twSpin 14s linear infinite}
-@keyframes twSpin{to{transform:rotate(360deg)}}
-#pk .twbm{position:absolute;inset:0;z-index:1;opacity:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 22px,rgba(255,226,154,.6) 22px 24px,transparent 24px 52px);-webkit-mask-image:linear-gradient(0deg,transparent,#000 45%,transparent);mask-image:linear-gradient(0deg,transparent,#000 45%,transparent);transition:opacity .4s}
-#pk.tws .twbm{opacity:1;animation:twPulse 1.6s ease-in-out infinite alternate}
-@keyframes twPulse{from{filter:brightness(.8)}to{filter:brightness(1.6)}}
-#pk.tws::before{content:"TEAM OF THE YEAR";position:absolute;top:10%;left:0;right:0;padding:0 10px;text-align:center;font:900 3rem/1.05 "Segoe UI",system-ui,sans-serif;letter-spacing:.14em;color:rgba(255,215,106,.2);z-index:1;pointer-events:none}
-#pk.tw .flg{font-size:8rem;filter:drop-shadow(0 0 30px #fff3c4)}
-#pk.tw .posb b{font:900 6.5rem/1 "Segoe UI",system-ui,sans-serif;letter-spacing:.04em;text-shadow:0 0 40px rgba(255,215,106,.85)}
-.twcr{filter:drop-shadow(0 0 30px rgba(255,215,106,.85));animation:twCr .9s cubic-bezier(.2,1.4,.4,1)}
-.twcr i{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:170px;height:200px;font-style:normal;color:#5a3d00;background:linear-gradient(160deg,#fff3c4,#ffd76a 45%,#b8860b);clip-path:polygon(50% 0,100% 14%,100% 62%,50% 100%,0 62%,0 14%)}
-.twcr span{font-size:4rem;line-height:1}.twcr b{letter-spacing:4px;font-size:1.2rem}
-@keyframes twCr{from{transform:scale(.3) rotateY(180deg);opacity:0}}
-.fi{width:1em;height:1em;vertical-align:-.12em}
-.twsil{width:250px;height:350px;border-radius:24px;background:#fff;box-shadow:0 0 80px 20px rgba(255,255,255,.85);animation:twSil .6s ease-out}
-@keyframes twSil{from{transform:scale(.8);opacity:0}}
-@media (prefers-reduced-motion:reduce){#pk .twbg,#pk .twbm,.twcr,.twsil{animation:none!important}}
-html[data-calm] #pk .twbg,html[data-calm] #pk .twbm,html[data-calm] .twcr,html[data-calm] .twsil{animation:none!important}
-</style>
-<script>
-(function(){const FI=f=>{const c=[...f].map(x=>x.codePointAt(0).toString(16)).filter(x=>x!=="fe0f").join("-");return '<img class="fi" src="https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/'+c+'.svg" alt="'+f+'" onerror="this.replaceWith(document.createTextNode(this.alt))">'};
-const _pt=packAnim;
-packAnim=function(force){
- const p=st.pc;
- if(!(p&&p.ev==="toty")||S.ra==2||document.documentElement.hasAttribute("data-calm"))return _pt(force);
- const f=S.ra==1?.6:1;
- const k=st.k,ix=p.ix,pk=$("#pk"),tm=[],sl=slug(p.n);
- pk.className="t"+ix+" tw";pk.hidden=false;
- [["--rc","#ffd76a"],["--tc","#2563eb"],["--s1","#ffd76a"],["--s2","#3b82f6"]].forEach(x=>pk.style.setProperty(x[0],x[1]));
- pk.innerHTML='<div class="twbg"></div><div class="twbm"></div><div class="pkst"></div><button class="pkskip">Passer ▸▸</button><button class="pkmu" onclick="event.stopPropagation();SND.tog(this)">'+(SND.on()?"🔊":"🔇")+'</button>';
- const show=h=>{$(".pkst").innerHTML=h},q=(f,ms)=>tm.push(setTimeout(f,ms)),
- flash=()=>{pk.classList.remove("fl");void pk.offsetWidth;pk.classList.add("fl")},
- close=()=>{tm.forEach(clearTimeout);SND.stop();pk.hidden=true;pk.innerHTML="";pk.classList.remove("tws");if(window.PQ&&PQ.length){const n=PQ.shift();st=Object.assign({},st,{k:n.k,pc:n.pp});setTimeout(()=>packAnim(true),250)}},
- CF=["#ffd76a","#f5b301","#ffe9a8","#fff3c4","#e9b949","#3b82f6","#2563eb"],
- conf=n=>pk.insertAdjacentHTML("beforeend",Array.from({length:n},()=>'<i class="cf" style="left:'+Math.random()*100+'%;background:'+CF[Math.random()*CF.length|0]+';animation-delay:'+(Math.random()*2.5).toFixed(2)+'s;animation-duration:'+(2.4+Math.random()*2).toFixed(2)+'s"></i>').join("")),
- bst=()=>pk.insertAdjacentHTML("beforeend",Array.from({length:48},()=>{const a=Math.random()*6.283,r=110+Math.random()*280;return '<i class="bst" style="--x:'+(Math.cos(a)*r|0)+'px;--y:'+(Math.sin(a)*r|0)+'px;--s:'+(3+Math.random()*7|0)+'px;animation-delay:'+(Math.random()*.15).toFixed(2)+'s" onanimationend="this.remove()"></i>'}).join("")),
- card=()=>{tm.forEach(clearTimeout);flash();SND.rev(ix);pk.classList.add("tws");
-  show('<div class="fcard r'+ix+' ev-toty"><div class="fin"><div class="ftop"><b>'+AB[k]+'</b<span>'+FI(p.f)+'</span>></div><div class="fph"><svg viewBox="0 0 100 100"><circle cx="50" cy="34" r="18"/><path d="M12 100c0-28 16-40 38-40s38 12 38 40z"/></svg><img src="'+sl+'.jpeg" data-s="'+sl+'.jpeg" alt="" onerror="PHE(this)"><b class="frt" data-r="'+RTG(p.n,ix)+'">0</b><span class="stars">'+"★".repeat(ix+1)+'</span></div><div class="fnm">'+p.n+'</div><div class="ftr">TEAM OF THE YEAR</div></div><i class="holo"></i><i class="glare"></i><i class="sweep"></i></div><button class="btn" id="pkc">Continuer ▸</button>');
-  conf(70);bst();fx4(pk,ix);$("#pkc").onclick=close;pk.onclick=e=>{if(e.target===pk)close()};const sk=$(".pkskip");if(sk)sk.hidden=true};
- SND.pack(3);
- q(()=>show('<div class="flg">'+FI(p.f)+'</div>'),500*f);
- q(()=>show('<div class="posb"><b>'+AB[k]+'</b></div>'),1700*f);
- q(()=>show('<div class="twcr"><i><span>⚽</span><b>★★★</b></i></div>'),2700*f);
- q(()=>{flash();pk.classList.add("tws");show('<div class="twsil"></div>')},3900*f);
- q(card,4700*f);
- $(".pkskip").onclick=card;
-};
-})();
 </script>
 </body></html>
