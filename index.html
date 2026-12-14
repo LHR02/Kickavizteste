@@ -2134,62 +2134,37 @@ let tt;new MutationObserver(()=>{clearTimeout(tt);tt=setTimeout(chk,500)}).obser
 if(typeof _home==="function"&&cur===_home)home();setTimeout(chk,800);
 })();
 </script>
-<style id="toty-walk">
-/* ===== OUVERTURE TOTY (style de la vidéo, sans drapeau) ===== */
-#pk .ex,#pk .emb,#pk .flg{display:none!important}
-#pk.tw{background:radial-gradient(120% 80% at 50% 40%,#173a8f 0%,#0a1c50 50%,#030a22 100%)}
-#pk .twbg{position:absolute;inset:-50%;z-index:1;pointer-events:none;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,215,106,0) 0 10deg,rgba(255,215,106,.34) 10deg 12deg,rgba(255,215,106,0) 12deg 24deg);-webkit-mask-image:radial-gradient(circle,transparent 8%,#000 45%,transparent 75%);mask-image:radial-gradient(circle,transparent 8%,#000 45%,transparent 75%);animation:twSpin 14s linear infinite}
-@keyframes twSpin{to{transform:rotate(360deg)}}
-#pk .twbm{position:absolute;inset:0;z-index:1;opacity:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 22px,rgba(255,226,154,.6) 22px 24px,transparent 24px 52px);-webkit-mask-image:linear-gradient(0deg,transparent,#000 45%,transparent);mask-image:linear-gradient(0deg,transparent,#000 45%,transparent);transition:opacity .4s}
-#pk.tws .twbm{opacity:1;animation:twPulse 1.6s ease-in-out infinite alternate}
-@keyframes twPulse{from{filter:brightness(.8)}to{filter:brightness(1.6)}}
-#pk.tws::before{content:"TEAM OF THE YEAR";position:absolute;top:10%;left:0;right:0;padding:0 10px;text-align:center;font:900 3rem/1.05 "Segoe UI",system-ui,sans-serif;letter-spacing:.14em;color:rgba(255,215,106,.2);z-index:1;pointer-events:none}
-#pk .twtag{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:6;padding:6px 16px;border-radius:8px;background:rgba(0,0,0,.6);color:#ffd76a;font:900 1.1rem "Segoe UI",system-ui,sans-serif;letter-spacing:.12em}
-#pk.tw .posb b{font:900 6.5rem/1 "Segoe UI",system-ui,sans-serif;letter-spacing:.04em;text-shadow:0 0 40px rgba(255,215,106,.85)}
-.twcr{filter:drop-shadow(0 0 30px rgba(255,215,106,.85));animation:twCr .9s cubic-bezier(.2,1.4,.4,1)}
-.twcr i{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:170px;height:200px;font-style:normal;color:#5a3d00;background:linear-gradient(160deg,#fff3c4,#ffd76a 45%,#b8860b);clip-path:polygon(50% 0,100% 14%,100% 62%,50% 100%,0 62%,0 14%)}
-.twcr span{font-size:4rem;line-height:1}.twcr b{letter-spacing:4px;font-size:1.2rem}
-@keyframes twCr{from{transform:scale(.3) rotateY(180deg);opacity:0}}
-.twsil{width:250px;height:350px;border-radius:24px;background:#fff;box-shadow:0 0 80px 20px rgba(255,255,255,.85);animation:twSil .6s ease-out}
-@keyframes twSil{from{transform:scale(.8);opacity:0}}
-@media (prefers-reduced-motion:reduce){#pk .twbg,#pk .twbm,.twcr,.twsil{animation:none!important}}
-html[data-calm] #pk .twbg,html[data-calm] #pk .twbm,html[data-calm] .twcr,html[data-calm] .twsil{animation:none!important}
+<style id="toty-couloir">
+/* ===== TOTY : on garde le couloir, avec le style de la vidéo (bleu nuit + or, écusson, faisceaux) ===== */
+@keyframes totySpin{to{transform:rotate(360deg)}}
+@keyframes totyBeam{from{filter:brightness(.8)}to{filter:brightness(1.7)}}
+#pk:not(.toty) .tun .ex,#pk .emb{display:none!important}
+#pk.toty .tun::before{content:"";position:absolute;inset:-50%;z-index:0;pointer-events:none;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,215,106,0) 0 10deg,rgba(255,215,106,.3) 10deg 12deg,rgba(255,215,106,0) 12deg 24deg);-webkit-mask-image:radial-gradient(circle,transparent 8%,#000 45%,transparent 75%);mask-image:radial-gradient(circle,transparent 8%,#000 45%,transparent 75%);animation:totySpin 14s linear infinite}
+#pk.toty .tun .fr{border-color:#ffd76a;box-shadow:0 0 22px rgba(255,215,106,.7),inset 0 0 22px rgba(255,215,106,.25)}
+#pk.toty .tun .fgl{background:radial-gradient(circle,#fff 0,#ffd76a 35%,transparent 70%)}
+#pk.toty .tun .st{background:radial-gradient(circle,#fff 0,rgba(255,226,154,.8) 25%,transparent 65%);box-shadow:0 0 18px 6px rgba(255,215,106,.6)}
+#pk.toty .tun .ex{font-size:0;width:120px;height:140px;padding:0;margin:0;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:linear-gradient(160deg,#fff3c4,#ffd76a 45%,#b8860b);clip-path:polygon(50% 0,100% 14%,100% 62%,50% 100%,0 62%,0 14%);filter:none}
+#pk.toty .tun .ex::before{content:"⚽";font-size:2.8rem;line-height:1}
+#pk.toty .tun .ex::after{content:"★★★";font-size:.95rem;letter-spacing:3px;color:#5a3d00}
+#pk.toty .posb b{font:900 6.5rem/1 "Segoe UI",system-ui,sans-serif;letter-spacing:.04em;text-shadow:0 0 40px rgba(255,215,106,.85)}
+#pk.toty .std{background:linear-gradient(180deg,#030a22,#0b2a6f 55%,#050c2a)}
+#pk.toty .std::before{content:"";position:absolute;inset:-50%;z-index:0;pointer-events:none;opacity:.6;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,215,106,0) 0 10deg,rgba(255,215,106,.3) 10deg 12deg,rgba(255,215,106,0) 12deg 24deg);-webkit-mask-image:radial-gradient(circle,transparent 8%,#000 45%,transparent 75%);mask-image:radial-gradient(circle,transparent 8%,#000 45%,transparent 75%);animation:totySpin 20s linear infinite}
+#pk.toty .led{border-color:#ffd76a;box-shadow:0 0 18px rgba(255,215,106,.7);color:#ffe9a8}
+#pk.toty .cone{background:linear-gradient(180deg,rgba(255,226,154,.55),transparent 85%)}
+#pk.toty .sc::before{content:"TOTY " var(--yr,"");position:absolute;top:calc(16px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:5;padding:6px 16px;border-radius:8px;background:rgba(0,0,0,.6);color:#ffd76a;font:900 1.1rem "Segoe UI",system-ui,sans-serif;letter-spacing:.12em}
+#pk.toty:has(.fcard)::before{content:"TEAM OF THE YEAR";position:absolute;top:10%;left:0;right:0;padding:0 10px;text-align:center;font:900 3rem/1.05 "Segoe UI",system-ui,sans-serif;letter-spacing:.14em;color:rgba(255,215,106,.22);z-index:2;pointer-events:none}
+#pk.toty:has(.fcard) .sc::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 22px,rgba(255,226,154,.55) 22px 24px,transparent 24px 52px);-webkit-mask-image:linear-gradient(0deg,transparent,#000 45%,transparent);mask-image:linear-gradient(0deg,transparent,#000 45%,transparent);animation:totyBeam 1.6s ease-in-out infinite alternate}
 </style>
 <script>
-/* "Complète" ou "Courte" = séquence de la vidéo. "Aucune" ou mode calme = ancienne ouverture. En cas d'erreur : ancienne ouverture. */
+/* Marque le pack TOTY pour que le style ci-dessus s'applique. L'animation d'origine n'est pas remplacée. */
 (function(){
-const _pt=packAnim;let TM=[];
-setTimeout(()=>toast("✅ Animation TOTY prête : Boutique › Événements › Team of the Year"),1500);
-packAnim=function(force){
- const p=st.pc;
- if(!(p&&p.ev==="toty"))return _pt(force);
- if(S.ra==2||document.documentElement.hasAttribute("data-calm")){toast("Animation TOTY coupée : mets « Animation du joueur révélé » sur Complète et les animations sur Normales (⚙️ Réglages)");return _pt(force)}
- try{
-  TM.forEach(clearTimeout);TM=[];
-  const f=S.ra==1?.6:1,k=st.k,ix=p.ix,pk=$("#pk"),sl=slug(p.n);
-  pk.className="t"+ix+" tw";pk.hidden=false;
-  [["--rc","#ffd76a"],["--tc","#2563eb"],["--s1","#ffd76a"],["--s2","#3b82f6"]].forEach(x=>pk.style.setProperty(x[0],x[1]));
-  pk.innerHTML='<div class="twbg"></div><div class="twbm"></div><div class="twtag">TOTY '+new Date().getFullYear()+'</div><div class="pkst"></div><button class="pkskip">Passer ▸▸</button><button class="pkmu" onclick="event.stopPropagation();SND.tog(this)">'+(SND.on()?"🔊":"🔇")+'</button>';
-  const show=h=>{$(".pkst").innerHTML=h},q=(fn,ms)=>TM.push(setTimeout(fn,ms)),
-  flash=()=>{pk.classList.remove("fl");void pk.offsetWidth;pk.classList.add("fl")},
-  close=()=>{TM.forEach(clearTimeout);TM=[];SND.stop();pk.hidden=true;pk.innerHTML="";pk.classList.remove("tws");if(window.PQ&&PQ.length){const n=PQ.shift();st=Object.assign({},st,{k:n.k,pc:n.pp});setTimeout(()=>packAnim(true),250)}},
-  CF=["#ffd76a","#f5b301","#ffe9a8","#fff3c4","#e9b949","#3b82f6","#2563eb"],
-  conf=n=>pk.insertAdjacentHTML("beforeend",Array.from({length:n},()=>'<i class="cf" style="left:'+Math.random()*100+'%;background:'+CF[Math.random()*CF.length|0]+';animation-delay:'+(Math.random()*2.5).toFixed(2)+'s;animation-duration:'+(2.4+Math.random()*2).toFixed(2)+'s"></i>').join("")),
-  bst=()=>pk.insertAdjacentHTML("beforeend",Array.from({length:48},()=>{const a=Math.random()*6.283,r=110+Math.random()*280;return '<i class="bst" style="--x:'+(Math.cos(a)*r|0)+'px;--y:'+(Math.sin(a)*r|0)+'px;--s:'+(3+Math.random()*7|0)+'px;animation-delay:'+(Math.random()*.15).toFixed(2)+'s" onanimationend="this.remove()"></i>'}).join("")),
-  card=()=>{TM.forEach(clearTimeout);TM=[];flash();SND.rev(ix);pk.classList.add("tws");
-   show('<div class="fcard r'+ix+' ev-toty"><div class="fin"><div class="ftop"><b>'+AB[k]+'</b></div><div class="fph"><svg viewBox="0 0 100 100"><circle cx="50" cy="34" r="18"/><path d="M12 100c0-28 16-40 38-40s38 12 38 40z"/></svg><img src="'+sl+'.jpeg" data-s="'+sl+'.jpeg" alt="" onerror="PHE(this)"><b class="frt" data-r="'+RTG(p.n,ix)+'">0</b><span class="stars">'+"★".repeat(ix+1)+'</span></div><div class="fnm">'+p.n+'</div><div class="ftr">TEAM OF THE YEAR</div></div><i class="holo"></i><i class="glare"></i><i class="sweep"></i></div><button class="btn" id="pkc">Continuer ▸</button>');
-   conf(70);bst();fx4(pk,ix);$("#pkc").onclick=close;pk.onclick=e=>{if(e.target===pk)close()};const sk=$(".pkskip");if(sk)sk.hidden=true};
-  SND.pack(3);
-  q(()=>show('<div class="posb"><b>'+AB[k]+'</b></div>'),600*f);
-  q(()=>show('<div class="twcr"><i><span>⚽</span><b>★★★</b></i></div>'),1900*f);
-  q(()=>{flash();pk.classList.add("tws");show('<div class="twsil"></div>')},3200*f);
-  q(card,4000*f);
-  $(".pkskip").onclick=card;
- }catch(e){console.error("Animation TOTY :",e);try{toast("⚠️ Animation TOTY : "+e.message)}catch(_){}TM.forEach(clearTimeout);TM=[];return _pt(force)}
+const _tc=packAnim;
+packAnim=function(f){
+ const r=_tc(f);
+ try{const p=st.pc,pk=$("#pk");if(p&&p.ev==="toty"&&pk){pk.classList.add("toty");pk.style.setProperty("--yr",'"'+new Date().getFullYear()+'"')}}catch(e){}
+ return r;
 };
 })();
-/* DIAGNOSTIC (à retirer plus tard) : affiche à l'écran toute erreur du site */
-window.addEventListener("error",e=>{try{toast("⚠️ Erreur : "+e.message)}catch(_){}});
 </script>
 
 </body></html>
