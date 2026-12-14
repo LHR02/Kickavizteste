@@ -2159,9 +2159,11 @@ html[data-calm] #pk .twbg,html[data-calm] #pk .twbm,html[data-calm] .twcr,html[d
 /* "Complète" ou "Courte" = séquence de la vidéo. "Aucune" ou mode calme = ancienne ouverture. En cas d'erreur : ancienne ouverture. */
 (function(){
 const _pt=packAnim;let TM=[];
+setTimeout(()=>toast("✅ Animation TOTY prête : Boutique › Événements › Team of the Year"),1500);
 packAnim=function(force){
  const p=st.pc;
- if(!(p&&p.ev==="toty")||S.ra==2||document.documentElement.hasAttribute("data-calm"))return _pt(force);
+ if(!(p&&p.ev==="toty"))return _pt(force);
+ if(S.ra==2||document.documentElement.hasAttribute("data-calm")){toast("Animation TOTY coupée : mets « Animation du joueur révélé » sur Complète et les animations sur Normales (⚙️ Réglages)");return _pt(force)}
  try{
   TM.forEach(clearTimeout);TM=[];
   const f=S.ra==1?.6:1,k=st.k,ix=p.ix,pk=$("#pk"),sl=slug(p.n);
@@ -2183,9 +2185,11 @@ packAnim=function(force){
   q(()=>{flash();pk.classList.add("tws");show('<div class="twsil"></div>')},3200*f);
   q(card,4000*f);
   $(".pkskip").onclick=card;
- }catch(e){console.error("Animation TOTY :",e);TM.forEach(clearTimeout);TM=[];return _pt(force)}
+ }catch(e){console.error("Animation TOTY :",e);try{toast("⚠️ Animation TOTY : "+e.message)}catch(_){}TM.forEach(clearTimeout);TM=[];return _pt(force)}
 };
 })();
+/* DIAGNOSTIC (à retirer plus tard) : affiche à l'écran toute erreur du site */
+window.addEventListener("error",e=>{try{toast("⚠️ Erreur : "+e.message)}catch(_){}});
 </script>
 
 </body></html>
