@@ -2188,4 +2188,22 @@ packAnim=function(force){
 })();
 </script>
 
+<style id="flags-fix">.fi{width:1em;height:1em;vertical-align:-.12em;display:inline-block}</style>
+<script>
+/* ===== DRAPEAUX : remplace partout les emoji de drapeaux (invisibles sur Windows) par de vraies images ===== */
+(function(){
+const P="\\p{Regional_Indicator}{2}|\\u{1F3F4}[\\u{E0020}-\\u{E007E}]+\\u{E007F}",HAS=new RegExp(P,"u"),ALL=new RegExp(P,"gu"),bad=new Set(),
+code=f=>[...f].map(x=>x.codePointAt(0).toString(16)).join("-"),
+img=f=>{const c=code(f),i=document.createElement("img");i.className="fi";i.alt=f;i.src="https://cdn.jsdelivr.net/npm/@twemoji/svg@15.0.0/"+c+".svg";i.onerror=()=>{bad.add(c);i.replaceWith(document.createTextNode(f))};return i},
+conv=n=>{const t=n.nodeValue,p=n.parentElement;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName)||!HAS.test(t))return;
+ const fr=document.createDocumentFragment();let last=0,any=false;
+ for(const m of t.matchAll(ALL)){if(bad.has(code(m[0])))continue;any=true;if(m.index>last)fr.append(t.slice(last,m.index));fr.append(img(m[0]));last=m.index+m[0].length}
+ if(!any)return;if(last<t.length)fr.append(t.slice(last));n.replaceWith(fr)},
+fix=r=>{if(r.nodeType===3){conv(r);return}if(r.nodeType!==1)return;const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT),l=[];let n;while(n=w.nextNode())l.push(n);l.forEach(conv)};
+let q=new Set(),raf=0;
+new MutationObserver(ms=>{ms.forEach(m=>{if(m.type==="characterData")q.add(m.target);else m.addedNodes.forEach(x=>q.add(x))});if(!raf)raf=requestAnimationFrame(()=>{raf=0;const l=[...q];q.clear();l.forEach(fix)})}).observe(document.body,{childList:true,subtree:true,characterData:true});
+fix(document.body);
+})();
+</script>
+
 </body></html>
