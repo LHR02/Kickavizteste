@@ -2142,6 +2142,7 @@ v.hidden=false;v.innerHTML=`<div class="vh"><b>Menu</b><button class="btn o" id=
 v.querySelectorAll(".mrow").forEach(b=>b.onclick=()=>{closeMenu();F[+b.dataset.m]()});$("#vx").onclick=closeMenu;v.scrollTo(0,0)};
 const EVT=[{id:"ucl",t:2,n:"Ligue des champions",e:"⭐",p:600,d:"Carte spéciale · début de la LDC"},{id:"toty",t:2,n:"Team of the Year",e:"🏆",p:900,d:"Carte dorée et bleue · confettis dorés"},{id:"icon",t:3,n:"Événement Icône",e:"👑",p:1200,d:"Carte Icône · légende du foot"}];
 const _pe=packAnim;packAnim=function(f){_pe(f);const p=st.pc,pk=$("#pk");if(p&&p.ev&&pk){const EC={toty:["#3b82f6","#2563eb","#ffd76a","#3b82f6"],ucl:["#8b5cf6","#6d28d9","#a5b4fc","#3b82f6"],icon:["#f5c542","#fff8dc","#f5c542","#ffffff"]}[p.ev];[["--rc",EC[0]],["--tc",EC[1]],["--s1",EC[2]],["--s2",EC[3]]].forEach(x=>pk.style.setProperty(x[0],x[1]));
+pk.insertAdjacentHTML("beforeend",`<style>#pk .grass{background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 60%),repeating-linear-gradient(90deg,${EC[1]} 0 7%,${EC[0]} 7% 14%)}</style>`);
 const CF={toty:["#ffd76a","#f5b301","#ffe9a8","#fff3c4","#e9b949","#3b82f6","#2563eb"],ucl:["#3b82f6","#2563eb","#60a5fa","#8b5cf6","#6d28d9","#a78bfa"],icon:["#ffffff","#fff8dc","#ffd76a","#f5c542","#e9b949","#fffdf5"]}[p.ev];
 const burst=n=>pk.insertAdjacentHTML("beforeend",Array.from({length:n},()=>`<i class="cf" style="left:${Math.random()*100}%;background:${CF[Math.random()*CF.length|0]};animation-delay:${(Math.random()*3).toFixed(2)}s;animation-duration:${(2.4+Math.random()*2).toFixed(2)}s"></i>`).join(""));
 burst(80);
@@ -2156,9 +2157,56 @@ app.querySelectorAll("[data-ev]").forEach(b=>b.onclick=()=>{const e=EVT[+b.datas
 const k=($("#shp")||{}).value||ORD[Math.random()*ORD.length|0],pp={...drawP(k,e.t),ev:e.id};P.coins-=e.p;P.cards.push({k,s:0,ix:pp.ix,d:day(),p:pp.n+" "+pp.f,b:1,ev:e.id});P.cards=P.cards.slice(-300);psave();st=Object.assign({},st,{k,pc:pp});tabShop();packAnim(true)})};
 const _tcs=tabCards;tabCards=function(){_tcs();app.querySelectorAll(".mc[data-c]").forEach(m=>{const n=(m.querySelector("span")||{}).textContent,c=P.cards.find(c=>c.ev&&c.p.startsWith(n+" "));if(c){m.classList.add("ev-"+c.ev);const sm=m.querySelector("small");if(sm)sm.textContent=AB[c.k]+" · "+(c.ev=="toty"?"TOTY":c.ev=="icon"?"ICÔNE":"LDC")}})};
 const _pa=packAnim;packAnim=function(f){try{const i=st.pc.ix;vib([[25],[30,40,30],[40,40,40,40,120],[80,60,80,60,80,60,250]][i]);setTimeout(()=>vib([[40],[60],[90,40,90],[200,60,300]][i]),[900,1500,2100,2800][i])}catch(e){}return _pa(f)};
+// ---- CLUB DU JOUEUR : affiché pendant l'ouverture de carte, juste sous le poste
+// Pour corriger un club : déplace le nom du joueur dans la ligne du bon club.
+// Pour mettre un vrai logo : mets l'image dans un dossier "clubs" avec la clé du club (ex : clubs/psg.png)
+const CLUBS={
+psg:["Paris Saint-Germain","#004170","#da291c","PSG","Presnel Kimpembe,Marquinhos,Achraf Hakimi,Nuno Mendes,Désiré Doué,Ousmane Dembélé,Bradley Barcola,Khvicha Kvaratskhelia"],
+rma:["Real Madrid","#e8e8ee","#febe10","RMA","Thibaut Courtois,Antonio Rüdiger,Sergio Ramos,Trent Alexander-Arnold,Ferland Mendy,Roberto Carlos,Marcelo,Casemiro,Aurélien Tchouaméni,Federico Valverde,Toni Kroos,Jude Bellingham,Zinedine Zidane,Luís Figo,Vinícius Júnior,Kylian Mbappé,Karim Benzema,Iker Casillas"],
+fcb:["FC Barcelone","#a50044","#004d98","FCB","Wojciech Szczęsny,Jules Koundé,Frenkie de Jong,Pedri,Lamine Yamal,Raphinha,Robert Lewandowski,Xavi,Andrés Iniesta,Dani Alves,Sergio Busquets,Ronaldinho,Samuel Umtiti"],
+liv:["Liverpool","#c8102e","#f6eb61","LFC","Alisson,Virgil van Dijk,Andy Robertson,Steven Gerrard,Mohamed Salah,Florian Wirtz"],
+mci:["Manchester City","#6cabdd","#1c2c5b","MCI","Rúben Dias,Kyle Walker,Rodri,Erling Haaland"],
+mun:["Manchester United","#da291c","#fbe122","MUN","Bruno Fernandes,Ryan Giggs"],
+ars:["Arsenal","#ef0107","#ffffff","ARS","William Saliba,Declan Rice,Martin Ødegaard,Bukayo Saka,Thierry Henry,Patrick Vieira,Ashley Cole"],
+che:["Chelsea","#034694","#ffffff","CHE","Reece James,Cole Palmer,Eden Hazard,Didier Drogba,Claude Makelélé"],
+bay:["Bayern Munich","#dc052d","#0066b2","BAY","Manuel Neuer,Alphonso Davies,Jamal Musiala,Serge Gnabry,Harry Kane,Franz Beckenbauer,Gerd Müller,Arjen Robben"],
+mil:["AC Milan","#fb090b","#111111","MIL","Mike Maignan,Paolo Maldini,Cafu,Adrien Rabiot,Luka Modrić,Rafael Leão,Zlatan Ibrahimović"],
+int:["Inter Milan","#0068a8","#111111","INT","Lautaro Martínez,Ronaldo Nazário"],
+juv:["Juventus","#f4f4f4","#111111","JUV","Gianluigi Buffon,Lilian Thuram,Dušan Vlahović,Alessandro Del Piero"],
+nap:["Naples","#12a0d7","#ffffff","NAP","Diego Maradona,Kevin De Bruyne"],
+atm:["Atlético de Madrid","#cb3524","#272e61","ATM","Antoine Griezmann"],
+ava:["Aston Villa","#670e36","#95bfe5","AVL","Lucas Digne"],
+fen:["Fenerbahçe","#002d72","#ffed00","FEN","Ederson,N’Golo Kanté"],
+gal:["Galatasaray","#a90432","#fdb912","GAL","Leroy Sané,Victor Osimhen"],
+alh:["Al-Hilal","#0a4ba2","#ffffff","HIL","Kalidou Koulibaly,Theo Hernández"],
+aln:["Al-Nassr","#fdd400","#1b3a8c","NAS","Cristiano Ronaldo,Kingsley Coman"],
+ali:["Al-Ittihad","#ffd100","#111111","ITT","Fabinho"],
+ala:["Al-Ahli","#0b7a3b","#ffffff","AHL","Riyad Mahrez,Franck Kessié"],
+mia:["Inter Miami","#f7b5cd","#231f20","MIA","Jordi Alba,Lionel Messi,Luis Suárez"],
+lafc:["Los Angeles FC","#111111","#c39e6d","LAF","Hugo Lloris,Son Heung-min"],
+om:["Olympique de Marseille","#2faee0","#ffffff","OM","Steve Mandanda,Benjamin Pavard"],
+ol:["Olympique Lyonnais","#1a3f8f","#e30613","OL","Alexandre Lacazette,Moussa Dembélé"],
+asm:["AS Monaco","#e51b22","#ffffff","ASM","Djibril Sidibé,Wissam Ben Yedder"],
+losc:["LOSC Lille","#e01e13","#1a2a5c","LOSC","Olivier Giroud"],
+mhsc:["Montpellier","#f47920","#1a2a5c","MHSC","Andy Delort"],
+sev:["FC Séville","#f2f2f2","#d6001c","SEV","Steven Nzonzi"],
+aja:["Ajax","#d2122e","#ffffff","AJX","Hakim Ziyech"],
+wob:["VfL Wolfsburg","#65b32e","#ffffff","WOB","Christian Eriksen"],
+eve:["Everton","#003399","#ffffff","EVE","Idrissa Gueye"],
+san:["Santos","#f4f4f4","#111111","SAN","Pelé,Neymar"]
+};
+const CLUB_DE={};Object.keys(CLUBS).forEach(c=>CLUBS[c][4].split(",").forEach(n=>CLUB_DE[n]=c));
+document.head.insertAdjacentHTML("beforeend",`<style>.club{margin-top:16px;display:flex;flex-direction:column;align-items:center;gap:8px;filter:drop-shadow(0 0 16px var(--rc))}
+.crest{position:relative;width:84px;height:98px;display:flex;align-items:center;justify-content:center;clip-path:polygon(0 0,100% 0,100% 60%,50% 100%,0 60%);background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%);animation:zin .9s .25s cubic-bezier(.2,1.4,.4,1) backwards}
+.posb .crest b{display:block;font:800 1.15rem Georgia,serif;color:#fff;text-shadow:0 0 3px #000,0 0 6px #000;margin-top:-14px}
+.crest img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.crest.lg{clip-path:none;background:none}.posb .crest.lg b{display:none}
+#pk.clb .ex{display:none}
+.club em{font-style:normal;color:#fff;letter-spacing:2px;text-transform:uppercase;font-size:.8rem;opacity:.9;animation:sld .6s .4s ease-out backwards}</style>`);
+new MutationObserver(()=>{try{const b=$("#pk").querySelector(".posb");if(!b||b.querySelector(".club"))return;const key=CLUB_DE[st.pc.n],c=CLUBS[key];if(!c)return;$("#pk").classList.add("clb");
+b.insertAdjacentHTML("beforeend",`<div class="club"><div class="crest" style="--a:${c[1]};--b:${c[2]}"><img src="clubs/${key}.png" alt="" onload="this.parentNode.classList.add('lg')" onerror="this.remove()"><b>${c[3]}</b></div><em>${c[0]}</em></div>`)}catch(e){}}).observe($("#pk"),{childList:true,subtree:true});
 $("#logo").onclick=()=>home();$("#mn").onclick=()=>openMenu();
 let tt;new MutationObserver(()=>{clearTimeout(tt);tt=setTimeout(chk,500)}).observe(app,{childList:true});
 if(typeof _home==="function"&&cur===_home)home();setTimeout(chk,800);
 })();
 </script>
-</body></html>
