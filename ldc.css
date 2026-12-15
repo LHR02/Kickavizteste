@@ -1,31 +1,20 @@
-/* Ouverture des packs LDC (Ligue des champions) : bleu nuit, violet et lumière blanche */
-/* Étapes : nom de l'événement → poste → écusson → flash → carte */
 @keyframes ldcSpin{to{transform:rotate(360deg)}}
 @keyframes ldcBeam{from{filter:brightness(.8)}to{filter:brightness(1.8)}}
 @keyframes ldcName{from{opacity:0;transform:translate(-50%,-50%) scale(.4)}60%{opacity:1}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 @keyframes ldcOut{from{opacity:1;transform:translate(-50%,-50%) scale(1)}to{opacity:0;transform:translate(-50%,-50%) scale(1.25)}}
-
-/* 1) Couloir bleu nuit avec rayons violets */
 #pk.ldc .tun{background:radial-gradient(ellipse at 50% 45%,#2a2fa8 0,#0f1a66 42%,#03061c 85%)}
 #pk.ldc .tun::before{content:"";position:absolute;inset:-50%;z-index:0;pointer-events:none;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(196,181,253,0) 0 10deg,rgba(196,181,253,.32) 10deg 12deg,rgba(196,181,253,0) 12deg 24deg);-webkit-mask-image:radial-gradient(circle,transparent 8%,#000 45%,transparent 75%);mask-image:radial-gradient(circle,transparent 8%,#000 45%,transparent 75%);animation:ldcSpin 14s linear infinite}
 #pk.ldc .tun .fr{border-color:#c4b5fd;box-shadow:0 0 22px rgba(167,139,250,.8),inset 0 0 22px rgba(96,165,250,.3)}
 #pk.ldc .tun .fgl{background:radial-gradient(circle,#fff 0,#a5b4fc 35%,transparent 70%)}
 #pk.ldc .tun .st{background:radial-gradient(circle,#fff 0,rgba(199,210,254,.8) 25%,transparent 65%);box-shadow:0 0 18px 6px rgba(129,140,248,.65)}
-
-/* 2) Le nom de l'événement remplace le drapeau */
 #pk.ldc .tun div.ex,#pk.ldc .tun div.ex.on{display:flex!important;background:none;border:0;padding:0;margin:0;font-size:0;width:min(88vw,360px);flex-direction:column;align-items:center;gap:14px;filter:drop-shadow(0 0 22px rgba(167,139,250,.8));animation:ldcName .9s cubic-bezier(.2,1.3,.4,1) .3s both}
 #pk.ldc .tun .ex::before{content:"LIGUE DES CHAMPIONS";text-align:center;font:900 2.6rem/1.04 "Segoe UI",system-ui,sans-serif;letter-spacing:.06em;background:linear-gradient(180deg,#fff 0,#dbe4ff 50%,#a5b4fc 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 #pk.ldc .tun .ex::after{content:var(--yr,"");padding:4px 20px;border-radius:10px;background:rgba(0,0,0,.65);border:1px solid #c4b5fd;color:#e0e7ff;font:900 1.5rem "Segoe UI",system-ui,sans-serif;letter-spacing:.2em}
-
 #pk.ldc .xpw{display:none}
-
-/* 3) Le poste en gros, le nom de l'événement s'efface */
 #pk.ldc:has(.posb) .tun div.ex{animation:ldcOut .35s ease-in forwards}
 #pk.ldc:has(.posb) .tun{filter:brightness(.6)}
 #pk.ldc .posb b{font:900 clamp(4.5rem,24vw,7rem)/1 "Segoe UI",system-ui,sans-serif;letter-spacing:.04em;color:#fff;text-shadow:0 5px 0 rgba(0,0,0,.3),0 0 46px rgba(129,140,248,.85)}
 #pk.ldc .posb span{color:#c4b5fd;letter-spacing:.3em;font-weight:700;opacity:1}
-
-/* 4) Écusson étoile sur fond bleu nuit (plus de pelouse ni de stade) */
 #pk.ldc .std{background:radial-gradient(circle at 50% 42%,#2a2fa8 0,#141e78 40%,#03061c 85%)}
 #pk.ldc .std::before{content:"";position:absolute;inset:-50%;z-index:0;pointer-events:none;opacity:.6;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(196,181,253,0) 0 10deg,rgba(196,181,253,.32) 10deg 12deg,rgba(196,181,253,0) 12deg 24deg);-webkit-mask-image:radial-gradient(circle,transparent 8%,#000 45%,transparent 75%);mask-image:radial-gradient(circle,transparent 8%,#000 45%,transparent 75%);animation:ldcSpin 20s linear infinite}
 #pk.ldc .std>*:not(.emb){display:none}
@@ -33,8 +22,6 @@
 #pk.ldc .emb b{font-size:0;align-content:center;gap:4px;background:linear-gradient(160deg,#312e81,#1d4ed8 55%,#0b1226)}
 #pk.ldc .emb b::before{content:"★";font-size:4.4rem;line-height:1;color:#fff;text-shadow:0 0 18px #a5b4fc}
 #pk.ldc .emb b::after{content:"LDC";font-size:1.2rem;font-weight:900;letter-spacing:5px;color:#c7d2fe}
-
-/* 5) Carte : fond bleu électrique, pointes et faisceaux violets, nom de l'événement en filigrane */
 #pk.ldc .sc::before{content:"LDC " var(--yr,"");position:absolute;top:calc(16px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:5;padding:6px 16px;border-radius:8px;background:rgba(0,0,0,.6);color:#c7d2fe;font:900 1.1rem "Segoe UI",system-ui,sans-serif;letter-spacing:.12em}
 #pk.ldc:has(.fcard) .std{background:radial-gradient(circle at 50% 38%,#6d5cff 0,#2336c8 38%,#060b3a 80%)}
 #pk.ldc .std::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;background:conic-gradient(from 0deg at 50% 100%,transparent 0 14deg,rgba(199,210,254,.6) 14deg 22deg,transparent 22deg 40deg,rgba(244,114,182,.35) 40deg 46deg,transparent 46deg 314deg,rgba(244,114,182,.35) 314deg 320deg,transparent 320deg 338deg,rgba(199,210,254,.6) 338deg 346deg,transparent 346deg)}

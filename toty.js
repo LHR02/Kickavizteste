@@ -1,5 +1,3 @@
-/* Marque les packs TOTY pour le style de css/toty.css */
-/* Marque le pack TOTY pour que le style ci-dessus s'applique. L'animation d'origine n'est pas remplacée. */
 (function(){
 const _tc=packAnim;
 packAnim=function(f){

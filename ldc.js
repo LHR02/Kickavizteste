@@ -1,5 +1,3 @@
-/* Marque les packs LDC pour le style de ldc.css */
-/* Marque le pack LDC pour que le style de ldc.css s'applique. L'animation d'origine n'est pas remplacée. */
 (function(){
 const _lc=packAnim;
 packAnim=function(f){
