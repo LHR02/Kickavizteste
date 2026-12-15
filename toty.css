@@ -1,0 +1,20 @@
+/* Ouverture des packs TOTY (couloir et stade bleu nuit et or) */
+/* ===== TOTY : on garde le couloir, avec le style de la vidéo (bleu nuit + or, écusson, faisceaux) ===== */
+@keyframes totySpin{to{transform:rotate(360deg)}}
+@keyframes totyBeam{from{filter:brightness(.8)}to{filter:brightness(1.7)}}
+#pk:not(.toty) .tun .ex,#pk .emb{display:none!important}
+#pk.toty .tun::before{content:"";position:absolute;inset:-50%;z-index:0;pointer-events:none;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,215,106,0) 0 10deg,rgba(255,215,106,.3) 10deg 12deg,rgba(255,215,106,0) 12deg 24deg);-webkit-mask-image:radial-gradient(circle,transparent 8%,#000 45%,transparent 75%);mask-image:radial-gradient(circle,transparent 8%,#000 45%,transparent 75%);animation:totySpin 14s linear infinite}
+#pk.toty .tun .fr{border-color:#ffd76a;box-shadow:0 0 22px rgba(255,215,106,.7),inset 0 0 22px rgba(255,215,106,.25)}
+#pk.toty .tun .fgl{background:radial-gradient(circle,#fff 0,#ffd76a 35%,transparent 70%)}
+#pk.toty .tun .st{background:radial-gradient(circle,#fff 0,rgba(255,226,154,.8) 25%,transparent 65%);box-shadow:0 0 18px 6px rgba(255,215,106,.6)}
+#pk.toty .tun .ex{font-size:0;width:120px;height:140px;padding:0;margin:0;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:linear-gradient(160deg,#fff3c4,#ffd76a 45%,#b8860b);clip-path:polygon(50% 0,100% 14%,100% 62%,50% 100%,0 62%,0 14%);filter:none}
+#pk.toty .tun .ex::before{content:"⚽";font-size:2.8rem;line-height:1}
+#pk.toty .tun .ex::after{content:"★★★";font-size:.95rem;letter-spacing:3px;color:#5a3d00}
+#pk.toty .posb b{font:900 6.5rem/1 "Segoe UI",system-ui,sans-serif;letter-spacing:.04em;text-shadow:0 0 40px rgba(255,215,106,.85)}
+#pk.toty .std{background:linear-gradient(180deg,#030a22,#0b2a6f 55%,#050c2a)}
+#pk.toty .std::before{content:"";position:absolute;inset:-50%;z-index:0;pointer-events:none;opacity:.6;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,215,106,0) 0 10deg,rgba(255,215,106,.3) 10deg 12deg,rgba(255,215,106,0) 12deg 24deg);-webkit-mask-image:radial-gradient(circle,transparent 8%,#000 45%,transparent 75%);mask-image:radial-gradient(circle,transparent 8%,#000 45%,transparent 75%);animation:totySpin 20s linear infinite}
+#pk.toty .led{border-color:#ffd76a;box-shadow:0 0 18px rgba(255,215,106,.7);color:#ffe9a8}
+#pk.toty .cone{background:linear-gradient(180deg,rgba(255,226,154,.55),transparent 85%)}
+#pk.toty .sc::before{content:"TOTY " var(--yr,"");position:absolute;top:calc(16px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:5;padding:6px 16px;border-radius:8px;background:rgba(0,0,0,.6);color:#ffd76a;font:900 1.1rem "Segoe UI",system-ui,sans-serif;letter-spacing:.12em}
+#pk.toty:has(.fcard)::before{content:"TEAM OF THE YEAR";position:absolute;top:10%;left:0;right:0;padding:0 10px;text-align:center;font:900 3rem/1.05 "Segoe UI",system-ui,sans-serif;letter-spacing:.14em;color:rgba(255,215,106,.22);z-index:2;pointer-events:none}
+#pk.toty:has(.fcard) .sc::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 22px,rgba(255,226,154,.55) 22px 24px,transparent 24px 52px);-webkit-mask-image:linear-gradient(0deg,transparent,#000 45%,transparent);mask-image:linear-gradient(0deg,transparent,#000 45%,transparent);animation:totyBeam 1.6s ease-in-out infinite alternate}
